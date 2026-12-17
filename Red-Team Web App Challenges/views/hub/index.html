@@ -21,35 +21,26 @@
       <h1>Test your skills.<br><span>Learn why.</span></h1>
       <p>Work through introductory web security challenges. Each mission uses a fictional training target.</p>
     </section>
-    <section class="participant-panel" aria-labelledby="participant-heading">
-      <div><div class="eyebrow">SESSION SETUP</div><h2 id="participant-heading">Enter your name</h2></div>
-      <form id="participant-form">
-        <label for="participant-name">Your name</label>
-        <div class="participant-row"><input id="participant-name" name="participant-name" type="text" minlength="1" maxlength="64" autocomplete="off" required placeholder="e.g. Alex Smith"><button type="submit">Continue <span aria-hidden="true">→</span></button></div>
-      </form>
-      <p id="participant-status" class="participant-status">Your name is recorded with your challenge results. You can change it at any time.</p>
-    </section>
     <section class="missions" aria-labelledby="missions-heading">
       <div class="section-heading"><div class="eyebrow">MISSION BOARD</div><h2 id="missions-heading">Choose your challenge</h2></div>
-      <a class="mission-card available requires-code" href="/challenges/sql-sleuth" aria-disabled="true">
+      <a class="mission-card available" href="/challenges/sql-sleuth">
         <span class="number">01</span>
-        <span class="mission-copy"><strong>SQL Sleuth</strong><small>Find the crack in the member lookup.</small></span>
+        <span class="mission-copy"><strong>Member Directory</strong><small>Something's off in the query behind this search tool.</small></span>
         <span class="tag">AVAILABLE</span><span class="arrow" aria-hidden="true">→</span>
       </a>
-      <a class="mission-card available requires-code" href="/challenges/overflow-console" aria-disabled="true">
+      <a class="mission-card available" href="/challenges/overflow-console">
         <span class="number">02</span>
-        <span class="mission-copy"><strong>Overflow Console</strong><small>Probe a legacy access panel.</small></span>
+        <span class="mission-copy"><strong>Legacy Input Panel</strong><small>The panel stores access data beside its input. What happens when the input runs long?</small></span>
         <span class="tag">AVAILABLE</span><span class="arrow" aria-hidden="true">→</span>
       </a>
-      <a class="mission-card available requires-code" href="/challenges/cookie-jar" aria-disabled="true">
+      <a class="mission-card available" href="/challenges/cookie-jar">
         <span class="number">03</span>
-        <span class="mission-copy"><strong>Cookie Jar Caper</strong><small>See what the browser is sending.</small></span>
+        <span class="mission-copy"><strong>Brewline Café</strong><small>The browser sends an access setting with each request. Can it be trusted?</small></span>
         <span class="tag">AVAILABLE</span><span class="arrow" aria-hidden="true">→</span>
       </a>
     </section>
-    <p class="safety-note">Run only on your own computer. All challenge data is fictional.</p>
+    <p class="safety-note">All challenge data is fictional.</p>
   </main>
   <footer><span>RED TEAM TRAINING</span><span>AUTHORIZED EXERCISES ONLY</span></footer>
-  <script src="/hub.js"></script>
 </body>
 </html>

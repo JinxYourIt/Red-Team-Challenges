@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101c2a">
-  <title>Red Team Training | Cookie Jar Caper</title>
+  <title>Red Team Training | Brewline Café</title>
   <link rel="stylesheet" href="/challenges/cookie-jar/styles.css">
 </head>
 <body>
@@ -30,8 +30,9 @@
     <section class="cafe panel">
       <div class="cafe-brand"><span class="cup">☕</span><div><strong>THE BREWLINE CAFÉ</strong><small>MEMBER SERVICES</small></div></div>
       <div class="divider"></div>
-      <div class="menu-row"><div><span class="eyebrow">TODAY'S FEATURE</span><h2>Chocolate chip cookie</h2><p>Fresh from the oven. Staff special served with a secret promo code.</p></div><span class="price">$0.00</span></div>
+      <div class="menu-row"><div><span class="eyebrow">TODAY'S FEATURE</span><h2>Chocolate chip cookie</h2><p>Fresh from the oven. Staff special served with a secret promo code.</p></div><span class="price">$3.99</span></div>
       <button id="staff-menu-button" type="button">Open staff specials <span aria-hidden="true">→</span></button>
+      <button id="show-hint" class="hint-toggle" type="button">Show hint</button>
       <div id="progressive-hint" class="hint" hidden aria-live="polite"><span class="hint-icon">?</span><p><strong>Need a nudge?</strong> Open DevTools with F12 and check Application (Storage in Firefox) → Cookies. Look for a cookie related to your access level.</p></div>
       <div id="response" class="response" aria-live="polite"><span class="response-dot"></span><span>Member access active. Staff menu locked.</span></div>
     </section>
@@ -40,6 +41,7 @@
       <div class="debrief-badge">STAFF MENU UNLOCKED</div>
       <h2>Nice find. That cookie crumbled.</h2>
       <p id="special-message">You changed the access information sent by your browser, and the server trusted it.</p>
+      <p id="discount-message" class="discount-answer" hidden></p>
       <div class="lesson"><strong>How to fix it</strong><span>Keep roles on the server. Give the browser an opaque session ID, then look up permissions server-side.</span></div>
       <a class="home-link" href="/">Return to challenge board <span aria-hidden="true">→</span></a>
     </section>

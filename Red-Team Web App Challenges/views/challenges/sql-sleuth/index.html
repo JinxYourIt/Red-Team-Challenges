@@ -27,8 +27,8 @@
       <div class="mission-icon" aria-hidden="true">⌕</div>
       <div>
         <div class="eyebrow">YOUR MISSION</div>
-        <h2 id="mission-title">Track down John Smith</h2>
-        <p>Find John’s <strong>full fictional card number</strong> in the member directory.</p>
+        <h2 id="mission-title">Investigate three member records</h2>
+        <p>Find Jane Doe’s full card number, identify who owns <strong>4111 1111 1111 1111</strong>, and uncover the flag in George Pierce’s account.</p>
       </div>
       <div class="difficulty">LEVEL 01 <span>●○○</span></div>
     </section>
@@ -50,6 +50,7 @@
         <p class="hint">A normal lookup only shows the last four digits. Can you get the database to return more?</p>
       </form>
 
+      <button id="show-hint" class="hint-toggle" type="button">Show hint</button>
       <div id="progressive-hint" class="progressive-hint" hidden aria-live="polite">
         <span class="hint-icon" aria-hidden="true">?</span>
         <p><strong>Need a nudge?</strong> Test how the search handles quote marks. SQL conditions can use <code>OR</code> to match either side.</p>
@@ -72,7 +73,6 @@
       <p>You made SQLite return records beyond the name you searched for. That’s SQL injection: untrusted input changed the meaning of a query.</p>
       <div class="lesson"><strong>How to fix it</strong><span>Use parameterized queries so input stays data, never executable SQL.</span></div>
       <button id="reset-button" class="reset-button" type="button">Run it again</button>
-      <a class="next-challenge" href="/challenges/overflow-console">Next challenge: Overflow Console <span aria-hidden="true">→</span></a>
     </section>
   </main>
 

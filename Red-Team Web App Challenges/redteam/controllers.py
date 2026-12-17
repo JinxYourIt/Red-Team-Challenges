@@ -1,20 +1,15 @@
 """HTTP controller: routes requests to application services and views."""
 from http.cookies import CookieError, SimpleCookie
 from http.server import SimpleHTTPRequestHandler
-from urllib.parse import parse_qs, urlparse
+from urllib.parse import parse_qs, urlparse, urlsplit
 import json
 import mimetypes
-import re
-
-
-PARTICIPANT_NAME_PATTERN = re.compile(r"^[^\x00-\x1f\x7f]{1,64}$")
 
 
 def build_asset_routes(views_dir):
     routes = {
         "/": views_dir / "hub" / "index.html",
         "/hub.css": views_dir / "hub" / "hub.css",
-        "/hub.js": views_dir / "hub" / "hub.js",
     }
     challenge_views = {
         "sql-sleuth": "sql-sleuth",
@@ -31,55 +26,73 @@ def build_asset_routes(views_dir):
     return routes
 
 
-def make_handler(service, views_dir):
+def make_handler(service, views_dir, allowed_hosts=("localhost", "127.0.0.1", "::1")):
     assets = build_asset_routes(views_dir)
 
     class ChallengeHandler(SimpleHTTPRequestHandler):
+        server_version = "RedTeamTraining"
+        sys_version = ""
+
+        def version_string(self):
+            return self.server_version
+
         def do_GET(self):
+            if not self.host_is_allowed():
+                self.send_error(421, "Misdirected Request")
+                return
             parsed = urlparse(self.path)
             if parsed.path == "/api/health":
-                self.send_json(200, {"service": "red-team-training-hub"})
+                self.send_json(200, {"service": "red-team-training-hub", "api_version": 2})
             elif parsed.path == "/api/sql/search":
                 self.search_members(parsed.query)
             elif parsed.path == "/api/cookie/staff-menu":
                 self.open_staff_menu()
             elif parsed.path in assets:
                 extra = []
-                if parsed.path in ("/challenges/cookie-jar", "/challenges/cookie-jar/") and self.get_cookie("access") is None:
-                    extra.append(("Set-Cookie", "access=member; Path=/; SameSite=Lax; Max-Age=3600"))
+                if parsed.path in ("/challenges/cookie-jar", "/challenges/cookie-jar/"):
+                    if self.get_cookie("access") is None:
+                        extra.append(("Set-Cookie", "access=member; Path=/; HttpOnly; SameSite=Lax; Max-Age=3600"))
+                    if self.get_cookie("stem") is None:
+                        extra.append(("Set-Cookie", "stem=STEM-WEB-5271; Path=/; HttpOnly; SameSite=Strict; Max-Age=3600"))
                 self.send_file(assets[parsed.path], extra)
             else:
                 self.send_error(404)
 
         def do_HEAD(self):
+            if not self.host_is_allowed():
+                self.send_error(421, "Misdirected Request")
+                return
             self.send_error(404)
 
         def do_POST(self):
-            if urlparse(self.path).path != "/api/overflow/try":
-                self.send_json(404, {"error": "Not found."})
+            if not self.host_is_allowed():
+                self.send_error(421, "Misdirected Request")
                 return
-            self.try_overflow()
+            path = urlparse(self.path).path
+            if path == "/api/overflow/try":
+                self.try_overflow()
+            else:
+                self.send_json(404, {"error": "Not found."})
 
         def search_members(self, query_string):
-            participant = self.participant_name()
-            if not participant:
-                self.send_json(400, {"error": "Enter your assigned name on the challenge hub first."})
+            if len(query_string) > 4096:
+                self.send_json(413, {"error": "Search query is too large."})
                 return
-            name = parse_qs(query_string).get("name", [""])[0]
             try:
-                status, payload = service.search_members(participant, name)
+                name = parse_qs(query_string, max_num_fields=10).get("name", [""])[0]
+            except ValueError:
+                self.send_json(400, {"error": "Too many search parameters."})
+                return
+            try:
+                status, payload = service.search_members(name)
                 self.send_json(status, payload)
             except RuntimeError as error:
                 self.send_json(500, {"error": str(error)})
 
         def try_overflow(self):
-            participant = self.participant_name()
-            if not participant:
-                self.send_json(400, {"error": "Enter your assigned name on the challenge hub first."})
-                return
             try:
                 length = int(self.headers.get("Content-Length", "0"))
-                if length > 4096:
+                if length < 0 or length > 4096:
                     self.send_json(413, {"error": "Request is too large."})
                     return
                 request = json.loads(self.rfile.read(length))
@@ -88,7 +101,7 @@ def make_handler(service, views_dir):
                 self.send_json(400, {"error": "Use plain ASCII text for this exercise."})
                 return
             try:
-                self.send_json(200, service.try_overflow(participant, payload))
+                self.send_json(200, service.try_overflow(payload))
             except RuntimeError as error:
                 self.send_json(500, {"error": str(error)})
 
@@ -101,20 +114,43 @@ def make_handler(service, views_dir):
             cookie = cookies.get(name)
             return cookie.value if cookie else None
 
-        def open_staff_menu(self):
-            participant = self.participant_name()
-            if not participant:
-                self.send_json(400, {"allowed": False, "message": "Enter your assigned name on the challenge hub first."})
-                return
+        def host_is_allowed(self):
+            host_headers = self.headers.get_all("Host", [])
+            if len(host_headers) != 1:
+                return False
             try:
-                status, payload = service.open_staff_menu(participant, self.get_cookie("access"))
+                authority = urlsplit("//" + host_headers[0])
+                if authority.path or authority.username or authority.password:
+                    return False
+                authority.port  # Validate malformed port values.
+            except ValueError:
+                return False
+            hostname = (authority.hostname or "").lower()
+            return hostname in allowed_hosts
+
+        def open_staff_menu(self):
+            try:
+                status, payload = service.open_staff_menu(self.get_cookie("access"))
                 self.send_json(status, payload)
             except RuntimeError as error:
                 self.send_json(500, {"allowed": False, "message": str(error)})
 
-        def participant_name(self):
-            name = self.headers.get("X-Participant-Name", "").strip()
-            return name if PARTICIPANT_NAME_PATTERN.fullmatch(name) else None
+        def setup(self):
+            super().setup()
+            self.connection.settimeout(10)
+
+        def end_headers(self):
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.send_header("X-Frame-Options", "DENY")
+            self.send_header("Referrer-Policy", "no-referrer")
+            self.send_header("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
+            self.send_header(
+                "Content-Security-Policy",
+                "default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; "
+                "img-src 'self' data:; connect-src 'self'; "
+                "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+            )
+            super().end_headers()
 
         def send_file(self, path, extra_headers=None):
             try:
@@ -144,6 +180,6 @@ def make_handler(service, views_dir):
             self.wfile.write(body)
 
         def log_message(self, format_string, *args):
-            print("[red-team-lab] " + format_string % args)
+            return
 
     return ChallengeHandler

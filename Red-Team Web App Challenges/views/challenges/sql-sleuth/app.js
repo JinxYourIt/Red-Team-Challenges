@@ -4,7 +4,6 @@ const results = document.querySelector('#results');
 const preview = document.querySelector('#query-preview');
 const debrief = document.querySelector('#debrief');
 const progressiveHint = document.querySelector('#progressive-hint');
-let unsuccessfulAttempts = 0;
 
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
@@ -33,22 +32,15 @@ form.addEventListener('submit', async event => {
 
   try {
     const response = await fetch(`/api/sql/search?name=${encodeURIComponent(value)}`, {
-      cache: 'no-store',
-      headers: { 'X-Participant-Name': sessionStorage.getItem('participantName') || '' }
+      cache: 'no-store'
     });
     const payload = await response.json();
     if (!response.ok) {
       results.innerHTML = `<div class="empty-state"><p>${escapeHtml(payload.error || 'The database rejected that query.')}</p></div>`;
-      unsuccessfulAttempts += 1;
-      if (unsuccessfulAttempts >= 5) progressiveHint.hidden = false;
       return;
     }
 
     const injected = payload.solved;
-    if (!injected) {
-      unsuccessfulAttempts += 1;
-      if (unsuccessfulAttempts >= 5) progressiveHint.hidden = false;
-    }
     renderRows(payload.rows, injected);
   } catch (error) {
     results.innerHTML = '<div class="empty-state"><p>Could not reach the challenge hub. Start the server and reload this page.</p></div>';
@@ -61,6 +53,10 @@ document.querySelector('#reset-button').addEventListener('click', () => {
   results.innerHTML = '<div class="empty-state"><span aria-hidden="true">⌕</span><p>Search the directory to begin your investigation.</p></div>';
   debrief.hidden = true;
   progressiveHint.hidden = true;
-  unsuccessfulAttempts = 0;
   input.focus();
+});
+
+document.querySelector('#show-hint').addEventListener('click', event => {
+  progressiveHint.hidden = !progressiveHint.hidden;
+  event.currentTarget.textContent = progressiveHint.hidden ? 'Show hint' : 'Hide hint';
 });

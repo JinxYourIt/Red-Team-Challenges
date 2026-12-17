@@ -4,7 +4,8 @@ const consoleOutput = document.querySelector('#console-output');
 const result = document.querySelector('#result');
 const debrief = document.querySelector('#debrief');
 const hint = document.querySelector('#progressive-hint');
-let unsuccessfulAttempts = 0;
+const bufferFlag = document.querySelector('#buffer-flag');
+const jokeAnswer = document.querySelector('#joke-answer');
 
 form.addEventListener('submit', async event => {
   event.preventDefault();
@@ -14,10 +15,7 @@ form.addEventListener('submit', async event => {
   try {
     const response = await fetch('/api/overflow/try', {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'X-Participant-Name': sessionStorage.getItem('participantName') || ''
-      },
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ input: input.value })
     });
     const data = await response.json();
@@ -30,13 +28,13 @@ form.addEventListener('submit', async event => {
     consoleOutput.textContent = data.message;
     if (data.unlocked) {
       result.className = 'result success';
-      result.lastElementChild.textContent = `Access granted. Completion recorded on try ${data.try_count}.`;
+      result.lastElementChild.textContent = 'Access granted. The flag and answer are shown below.';
+      bufferFlag.textContent = data.flag;
+      jokeAnswer.textContent = data.joke_answer;
       debrief.hidden = false;
     } else {
-      unsuccessfulAttempts += 1;
       result.className = data.message.startsWith('The panel glitches') ? 'result warning' : 'result';
       result.lastElementChild.textContent = 'Console locked.';
-      if (unsuccessfulAttempts >= 5) hint.hidden = false;
     }
   } catch (error) {
     result.className = 'result warning';
@@ -51,6 +49,10 @@ document.querySelector('#reset-button').addEventListener('click', () => {
   result.lastElementChild.textContent = 'Console locked.';
   debrief.hidden = true;
   hint.hidden = true;
-  unsuccessfulAttempts = 0;
   input.focus();
+});
+
+document.querySelector('#show-hint').addEventListener('click', event => {
+  hint.hidden = !hint.hidden;
+  event.currentTarget.textContent = hint.hidden ? 'Show hint' : 'Hide hint';
 });

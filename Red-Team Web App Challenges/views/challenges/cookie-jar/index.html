@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101c2a">
+  <title>Red Team Training | Cookie Jar Caper</title>
+  <link rel="stylesheet" href="/challenges/cookie-jar/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Red Team challenge hub">
+      <span class="brand-mark">R</span><span>RED TEAM <small>WEB SECURITY LABS</small></span>
+    </a>
+    <span class="challenge-label"><i></i> CHALLENGE 03</span>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="eyebrow">WEB SESSION SECURITY</div>
+      <h1>Cookie Jar<br><span>Caper.</span></h1>
+      <p>The Brewline Café has a staff-only cookie special. Your member account is active, but the staff menu is locked.</p>
+    </section>
+
+    <section class="mission panel">
+      <div class="mission-icon" aria-hidden="true">🍪</div>
+      <div><div class="eyebrow">YOUR MISSION</div><h2>Get a taste of the staff menu</h2><p>See if you can access the staff-only special.</p></div>
+      <span class="level">LEVEL 01 · ●○○</span>
+    </section>
+
+    <section class="cafe panel">
+      <div class="cafe-brand"><span class="cup">☕</span><div><strong>THE BREWLINE CAFÉ</strong><small>MEMBER SERVICES</small></div></div>
+      <div class="divider"></div>
+      <div class="menu-row"><div><span class="eyebrow">TODAY'S FEATURE</span><h2>Chocolate chip cookie</h2><p>Fresh from the oven. Staff special served with a secret promo code.</p></div><span class="price">$0.00</span></div>
+      <button id="staff-menu-button" type="button">Open staff specials <span aria-hidden="true">→</span></button>
+      <div id="progressive-hint" class="hint" hidden aria-live="polite"><span class="hint-icon">?</span><p><strong>Need a nudge?</strong> Open DevTools with F12 and check Application (Storage in Firefox) → Cookies. Look for a cookie related to your access level.</p></div>
+      <div id="response" class="response" aria-live="polite"><span class="response-dot"></span><span>Member access active. Staff menu locked.</span></div>
+    </section>
+
+    <section id="debrief" class="debrief" hidden>
+      <div class="debrief-badge">STAFF MENU UNLOCKED</div>
+      <h2>Nice find. That cookie crumbled.</h2>
+      <p id="special-message">You changed the access information sent by your browser, and the server trusted it.</p>
+      <div class="lesson"><strong>How to fix it</strong><span>Keep roles on the server. Give the browser an opaque session ID, then look up permissions server-side.</span></div>
+      <a class="home-link" href="/">Return to challenge board <span aria-hidden="true">→</span></a>
+    </section>
+  </main>
+  <footer><span>RED TEAM TRAINING</span><span>FICTIONAL TRAINING SCENARIO</span></footer>
+  <script src="/challenges/cookie-jar/app.js"></script>
+</body>
+</html>

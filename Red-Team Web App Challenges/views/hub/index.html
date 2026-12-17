@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101c2a">
+  <title>Red Team Training | Challenge Hub</title>
+  <link rel="stylesheet" href="/hub.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Red Team challenge hub">
+      <span class="brand-mark">R</span>
+      <span>RED TEAM <small>WEB SECURITY LABS</small></span>
+    </a>
+    <span class="hub-label"><i></i> CHALLENGE HUB</span>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="eyebrow">RED TEAM TRAINING</div>
+      <h1>Test your skills.<br><span>Learn why.</span></h1>
+      <p>Work through introductory web security challenges. Each mission uses a fictional training target.</p>
+    </section>
+    <section class="participant-panel" aria-labelledby="participant-heading">
+      <div><div class="eyebrow">SESSION SETUP</div><h2 id="participant-heading">Enter your name</h2></div>
+      <form id="participant-form">
+        <label for="participant-name">Your name</label>
+        <div class="participant-row"><input id="participant-name" name="participant-name" type="text" minlength="1" maxlength="64" autocomplete="off" required placeholder="e.g. Alex Smith"><button type="submit">Continue <span aria-hidden="true">→</span></button></div>
+      </form>
+      <p id="participant-status" class="participant-status">Your name is recorded with your challenge results. You can change it at any time.</p>
+    </section>
+    <section class="missions" aria-labelledby="missions-heading">
+      <div class="section-heading"><div class="eyebrow">MISSION BOARD</div><h2 id="missions-heading">Choose your challenge</h2></div>
+      <a class="mission-card available requires-code" href="/challenges/sql-sleuth" aria-disabled="true">
+        <span class="number">01</span>
+        <span class="mission-copy"><strong>SQL Sleuth</strong><small>Find the crack in the member lookup.</small></span>
+        <span class="tag">AVAILABLE</span><span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="mission-card available requires-code" href="/challenges/overflow-console" aria-disabled="true">
+        <span class="number">02</span>
+        <span class="mission-copy"><strong>Overflow Console</strong><small>Probe a legacy access panel.</small></span>
+        <span class="tag">AVAILABLE</span><span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="mission-card available requires-code" href="/challenges/cookie-jar" aria-disabled="true">
+        <span class="number">03</span>
+        <span class="mission-copy"><strong>Cookie Jar Caper</strong><small>See what the browser is sending.</small></span>
+        <span class="tag">AVAILABLE</span><span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </section>
+    <p class="safety-note">Run only on your own computer. All challenge data is fictional.</p>
+  </main>
+  <footer><span>RED TEAM TRAINING</span><span>AUTHORIZED EXERCISES ONLY</span></footer>
+  <script src="/hub.js"></script>
+</body>
+</html>

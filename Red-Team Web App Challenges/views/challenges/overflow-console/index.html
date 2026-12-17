@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101c2a">
+  <title>Red Team Training | Overflow Console</title>
+  <link rel="stylesheet" href="/challenges/overflow-console/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Red Team challenge hub">
+      <span class="brand-mark" aria-hidden="true">R</span>
+      <span>RED TEAM <small>WEB SECURITY LABS</small></span>
+    </a>
+    <div class="secure-label"><span class="status-dot"></span> TRAINING ENVIRONMENT</div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">CHALLENGE 02 · MEMORY SAFETY</div>
+      <h1>Overflow<br>the <span>console.</span></h1>
+      <p>This old access panel behaves strangely with some inputs. See if you can get into the maintenance console.</p>
+    </section>
+
+    <section class="challenge panel" aria-labelledby="mission-title">
+      <div class="mission-icon" aria-hidden="true">⌁</div>
+      <div>
+        <div class="eyebrow">YOUR MISSION</div>
+        <h2 id="mission-title">Unlock the maintenance console</h2>
+        <p>Change the panel status from <strong>LOCKED</strong> to <strong>UNLOCKED</strong>.</p>
+      </div>
+      <div class="difficulty">LEVEL 01 <span>●○○</span></div>
+    </section>
+
+    <section class="lab panel" aria-labelledby="input-title">
+      <div class="section-heading">
+        <div><div class="eyebrow">LEGACY AUTH TERMINAL</div><h2 id="input-title">Access code</h2></div>
+        <span class="demo-tag">LEGACY SYSTEM</span>
+      </div>
+
+      <form id="overflow-form">
+        <label for="input-data">Enter a code or test string</label>
+        <div class="search-row">
+          <input id="input-data" type="text" placeholder="Enter access code…" autocomplete="off" spellcheck="false">
+          <button type="submit">Submit <span aria-hidden="true">→</span></button>
+        </div>
+        <p class="input-meta">Try different inputs and watch how the panel responds.</p>
+      </form>
+
+      <div id="progressive-hint" class="progressive-hint" hidden aria-live="polite">
+        <span class="hint-icon" aria-hidden="true">?</span>
+        <p><strong>Need a nudge?</strong> Open DevTools with F12 and check the Network tab. Submit a few different input lengths and compare the responses for a clue.</p>
+      </div>
+
+      <div class="console-panel">
+        <div class="console-heading"><span>SYSTEM RESPONSE</span><span class="console-indicator"></span></div>
+        <p id="console-output">Maintenance panel ready. Awaiting access code.</p>
+      </div>
+
+      <details class="field-note">
+        <summary>RED TEAM FIELD NOTE <span>▾</span></summary>
+        <p>Try inputs of different lengths. Note any change in the panel's response and narrow down where it happens.</p>
+      </details>
+
+      <div id="result" class="result" aria-live="polite"><span class="result-dot"></span><span>Console locked.</span></div>
+    </section>
+
+    <section id="debrief" class="debrief" hidden>
+      <div class="debrief-badge">CONSOLE UNLOCKED</div>
+      <h2>You crossed the boundary.</h2>
+      <p>The input exceeded a fixed-size buffer and changed a value stored beside it. In real testing, a researcher might find this by varying input lengths and investigating crashes or unexpected responses.</p>
+      <details class="after-action"><summary>AFTER-ACTION NOTES <span>▾</span></summary><p>This lab uses a 16-byte input buffer followed by an 8-byte access flag. Extra input overwrote that neighboring value. The lesson: check lengths before copying and use memory-safe languages or bounded operations.</p></details>
+      <button id="reset-button" class="reset-button" type="button">Try another input</button>
+      <a class="next-challenge" href="/challenges/cookie-jar">Next challenge: Cookie Jar Caper <span aria-hidden="true">→</span></a>
+    </section>
+  </main>
+
+  <footer><span>RED TEAM TRAINING</span><span>AUTHORIZED EXERCISE</span></footer>
+  <script src="/challenges/overflow-console/app.js"></script>
+</body>
+</html>

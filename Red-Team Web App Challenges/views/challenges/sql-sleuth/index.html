@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101c2a">
+  <title>Red Team Training | Firewall Credit Union</title>
+  <link rel="stylesheet" href="/challenges/sql-sleuth/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Challenge hub">
+      <span class="brand-mark" aria-hidden="true">F</span>
+      <span>FIREWALL <small>CREDIT UNION</small></span>
+    </a>
+    <div class="secure-label"><span class="status-dot"></span> MEMBER LOOKUP</div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">RED TEAM TRAINING · WEB SECURITY</div>
+      <h1>Find the crack<br>in the <span>firewall.</span></h1>
+      <p>Our member lookup is acting a little too trusting. See what you can uncover.</p>
+    </section>
+
+    <section class="challenge panel" aria-labelledby="mission-title">
+      <div class="mission-icon" aria-hidden="true">⌕</div>
+      <div>
+        <div class="eyebrow">YOUR MISSION</div>
+        <h2 id="mission-title">Track down John Smith</h2>
+        <p>Find John’s <strong>full fictional card number</strong> in the member directory.</p>
+      </div>
+      <div class="difficulty">LEVEL 01 <span>●○○</span></div>
+    </section>
+
+    <section class="lookup panel" aria-labelledby="lookup-title">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">MEMBER SERVICES</div>
+          <h2 id="lookup-title">Account lookup</h2>
+        </div>
+        <span class="demo-tag">TRAINING SANDBOX</span>
+      </div>
+      <form id="lookup-form">
+        <label for="member-name">Member name</label>
+        <div class="search-row">
+          <input id="member-name" name="name" type="text" placeholder="e.g. John Smith" autocomplete="off" spellcheck="false">
+          <button type="submit">Search <span aria-hidden="true">→</span></button>
+        </div>
+        <p class="hint">A normal lookup only shows the last four digits. Can you get the database to return more?</p>
+      </form>
+
+      <div id="progressive-hint" class="progressive-hint" hidden aria-live="polite">
+        <span class="hint-icon" aria-hidden="true">?</span>
+        <p><strong>Need a nudge?</strong> Test how the search handles quote marks. SQL conditions can use <code>OR</code> to match either side.</p>
+      </div>
+
+      <details class="query-details">
+        <summary>RED TEAM FIELD NOTE <span>▾</span></summary>
+        <p>The server builds a database query by joining your input directly into it. Can you make the condition return more than one member?</p>
+        <code id="query-preview">SELECT name, card_number, account_type FROM members WHERE name = '…'</code>
+      </details>
+
+      <div id="results" class="results" aria-live="polite">
+        <div class="empty-state"><span aria-hidden="true">⌕</span><p>Search the directory to begin your investigation.</p></div>
+      </div>
+    </section>
+
+    <section id="debrief" class="debrief" hidden>
+      <div class="debrief-badge">CASE CLOSED</div>
+      <h2>Nice catch, Red Team.</h2>
+      <p>You made SQLite return records beyond the name you searched for. That’s SQL injection: untrusted input changed the meaning of a query.</p>
+      <div class="lesson"><strong>How to fix it</strong><span>Use parameterized queries so input stays data, never executable SQL.</span></div>
+      <button id="reset-button" class="reset-button" type="button">Run it again</button>
+      <a class="next-challenge" href="/challenges/overflow-console">Next challenge: Overflow Console <span aria-hidden="true">→</span></a>
+    </section>
+  </main>
+
+  <footer><span>RED TEAM TRAINING</span><span>AUTHORIZED EXERCISE · ALL RECORDS ARE FICTIONAL</span></footer>
+  <script src="/challenges/sql-sleuth/app.js"></script>
+</body>
+</html>
